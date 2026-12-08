@@ -13,42 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
-import { Page } from '../../../testing/lib/test-utils';
+import { describe } from '@jest/globals';
+import { testAllowedMarkup } from '../../../testing/lib/allowed-markup-tests';
 import './gv-confirm';
 
 describe('<gv-confirm>', () => {
-  let page;
-  let component;
-
-  beforeEach(() => {
-    page = new Page();
-    component = page.create('gv-confirm');
+  testAllowedMarkup({
+    tagName: 'gv-confirm',
     // the popover positions itself against the element that opens it
-    component.appendChild(document.createElement('button'));
-  });
-
-  afterEach(() => {
-    page.clear();
-  });
-
-  async function renderMessage(message) {
-    component.message = message;
-    await component.updateComplete;
-    return component.shadowRoot.querySelector('.text');
-  }
-
-  test('should render only allowed markup from the message', async () => {
-    const text = await renderMessage('Transfer to <img src="x" onerror="ignored()">?');
-
-    expect(text.querySelector('img')).not.toBeNull();
-    expect(text.querySelector('img').hasAttribute('onerror')).toEqual(false);
-  });
-
-  test('should keep basic formatting from the message', async () => {
-    const text = await renderMessage('Are you sure?<br><b>This cannot be undone.</b>');
-
-    expect(text.querySelector('b').textContent).toEqual('This cannot be undone.');
-    expect(text.querySelector('br')).not.toBeNull();
+    setup: (component) => component.appendChild(document.createElement('button')),
+    render: async (component, message) => {
+      component.message = message;
+      await component.updateComplete;
+      return component.shadowRoot.querySelector('.text');
+    },
   });
 });
