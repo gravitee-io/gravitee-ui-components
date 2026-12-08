@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import { css, html } from 'lit';
+import DOMPurify from 'dompurify';
 import '../../atoms/gv-button';
 import '../../atoms/gv-icon';
 import { i18n } from '../../lib/i18n';
@@ -147,7 +148,7 @@ export class GvConfirm extends GvPopover {
     return html`
       <div class="message">
         ${this.icon ? html`<gv-icon shape="${this.icon}"></gv-icon>` : ''}
-        <div class="text" .innerHTML="${this.message}"></div>
+        <div class="text" .innerHTML="${DOMPurify.sanitize(this.message)}"></div>
       </div>
       <div class="actions">
         <gv-button primary small outlined @click="${this._onCancel}">${this.cancelLabel}</gv-button>

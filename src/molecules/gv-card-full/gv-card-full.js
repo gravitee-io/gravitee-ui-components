@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import { css, html, LitElement } from 'lit';
+import DOMPurify from 'dompurify';
 import { skeleton } from '../../styles/skeleton';
 import { classMap } from 'lit/directives/class-map.js';
 import '../../atoms/gv-image';
@@ -238,7 +239,7 @@ export class GvCardFull extends ItemResource(LitElement) {
       </div>
       <div
         class="${classMap({ skeleton: this._skeleton, description: true })}"
-        .innerHTML="${truncate(this._getDescription(), this.limit)}"
+        .innerHTML="${DOMPurify.sanitize(truncate(this._getDescription(), this.limit))}"
       ></div>
       <span class="${classMap({ skeleton: this._skeleton })}">
         <div class="infos">${this._renderMetricsWithRating()}</div>

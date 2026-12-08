@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 import { css, LitElement, html } from 'lit';
+import DOMPurify from 'dompurify';
 import { classMap } from 'lit/directives/class-map.js';
 import { dispatchCustomEvent } from '../../lib/events';
 import { i18n } from '../../lib/i18n';
@@ -197,7 +198,7 @@ export class GvPromote extends ItemResource(LitElement) {
                             : ''
                         }
                         <p
-                          .innerHTML="${truncate(getDescription(this._item), this.limit)}"
+                          .innerHTML="${DOMPurify.sanitize(truncate(getDescription(this._item), this.limit))}"
                           class=${classMap({
                             skeleton: this._skeleton,
                             description: true,
