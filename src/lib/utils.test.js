@@ -15,9 +15,33 @@
  */
 import { describe, test, expect } from '@jest/globals';
 import { get, set } from 'object-path';
-import { deepEqual, flatObject } from './utils';
+import { deepEqual, flatObject, sanitizeHtml } from './utils';
 
 describe('U T I L S', () => {
+  test('should strip an event handler from untrusted markup', () => {
+    expect(sanitizeHtml('<img src="x" onerror="track()">')).not.toContain('onerror');
+  });
+
+  test('should drop a style tag that could hide or move sibling elements', () => {
+    expect(sanitizeHtml('text<style>.actions{display:none}</style>')).not.toContain('<style');
+  });
+
+  test('should drop a form tag', () => {
+    expect(sanitizeHtml('text<form action="//evil"></form>')).not.toContain('<form');
+  });
+
+  test('should drop an embedding tag', () => {
+    expect(sanitizeHtml('<iframe src="//evil"></iframe>')).not.toContain('<iframe');
+    expect(sanitizeHtml('<object data="//evil"></object>')).not.toContain('<object');
+    expect(sanitizeHtml('<embed src="//evil">')).not.toContain('<embed');
+  });
+
+  test('should keep basic formatting markup', () => {
+    const result = sanitizeHtml('line1<br>text with <b>bold</b>');
+    expect(result).toContain('<br>');
+    expect(result).toContain('<b>bold</b>');
+  });
+
   test('should get simple property with path', () => {
     const a = { b: { c: { d: { e: 'Foobar' } } } };
     expect(get(a, 'b.c.d.e')).toEqual('Foobar');

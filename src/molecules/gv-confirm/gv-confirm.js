@@ -17,6 +17,7 @@ import { css, html } from 'lit';
 import '../../atoms/gv-button';
 import '../../atoms/gv-icon';
 import { i18n } from '../../lib/i18n';
+import { sanitizeHtml } from '../../lib/utils';
 import { GvPopover } from '../gv-popover';
 import { dispatchCustomEvent } from '../../lib/events';
 
@@ -147,7 +148,7 @@ export class GvConfirm extends GvPopover {
     return html`
       <div class="message">
         ${this.icon ? html`<gv-icon shape="${this.icon}"></gv-icon>` : ''}
-        <div class="text" .innerHTML="${this.message}"></div>
+        <div class="text" .innerHTML="${sanitizeHtml(this.message)}"></div>
       </div>
       <div class="actions">
         <gv-button primary small outlined @click="${this._onCancel}">${this.cancelLabel}</gv-button>

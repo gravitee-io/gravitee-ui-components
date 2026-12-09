@@ -20,6 +20,7 @@ import { skeleton } from '../../styles/skeleton';
 import { input } from '../../styles/input';
 import { link } from '../../styles/link';
 import { dispatchCustomEvent } from '../../lib/events';
+import { sanitizeHtml } from '../../lib/utils';
 import '../gv-icon';
 import '../../molecules/gv-popover';
 import { i18n } from '../../lib/i18n';
@@ -551,7 +552,7 @@ export class GvInput extends InputElement(LitElement) {
         <slot></slot>
         ${this._renderClearIcon()} ${this.renderIcon()} ${this._renderPasswordIcon()}
       </div>
-      ${this.description != null ? html`<div class="description" .innerHTML="${this.description}"></div>` : ''}
+      ${this.description != null ? html`<div class="description" .innerHTML="${sanitizeHtml(this.description)}"></div>` : ''}
     `;
   }
 }

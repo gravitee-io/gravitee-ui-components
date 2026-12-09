@@ -19,7 +19,7 @@ import { dispatchCustomEvent } from '../../lib/events';
 import { i18n } from '../../lib/i18n';
 import { ItemResource } from '../../mixins/item-resource';
 import { getTitle, getDescription, getVersion, getOwner } from '../../lib/item';
-import { truncate } from '../../lib/utils';
+import { truncate, sanitizeHtml } from '../../lib/utils';
 
 import '../../atoms/gv-image';
 import '../../atoms/gv-button';
@@ -197,7 +197,7 @@ export class GvPromote extends ItemResource(LitElement) {
                             : ''
                         }
                         <p
-                          .innerHTML="${truncate(getDescription(this._item), this.limit)}"
+                          .innerHTML="${sanitizeHtml(truncate(getDescription(this._item), this.limit))}"
                           class=${classMap({
                             skeleton: this._skeleton,
                             description: true,

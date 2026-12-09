@@ -22,7 +22,7 @@ import '../../molecules/gv-metrics';
 import '../../molecules/gv-rating';
 import '../../atoms/gv-state';
 import '../../atoms/gv-tag';
-import { truncate } from '../../lib/utils';
+import { truncate, sanitizeHtml } from '../../lib/utils';
 import { i18n } from '../../lib/i18n';
 import { ItemResource } from '../../mixins/item-resource';
 import { dispatchCustomEvent } from '../../lib/events';
@@ -238,7 +238,7 @@ export class GvCardFull extends ItemResource(LitElement) {
       </div>
       <div
         class="${classMap({ skeleton: this._skeleton, description: true })}"
-        .innerHTML="${truncate(this._getDescription(), this.limit)}"
+        .innerHTML="${sanitizeHtml(truncate(this._getDescription(), this.limit))}"
       ></div>
       <span class="${classMap({ skeleton: this._skeleton })}">
         <div class="infos">${this._renderMetricsWithRating()}</div>

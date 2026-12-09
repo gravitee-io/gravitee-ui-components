@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import { Page, querySelector } from '../../../testing/lib/test-utils';
+import { testSanitizesRenderedContent } from '../../../testing/lib/sanitize-test-helpers';
 import './gv-switch';
 
 describe('S W I T C H', () => {
@@ -60,5 +61,16 @@ describe('S W I T C H', () => {
       await component.updateComplete;
       expect(component.checked).toEqual(false);
     });
+
+    async function setContent(description) {
+      component.description = description;
+      await component.updateComplete;
+    }
+
+    function contentElement() {
+      return component.shadowRoot.querySelector('.switch-description');
+    }
+
+    testSanitizesRenderedContent({ setContent, contentElement });
   });
 });

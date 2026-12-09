@@ -28,6 +28,7 @@ import '../gv-documentation';
 import { dispatchCustomEvent } from '../../lib/events';
 import { ERROR_TYPES, parseRaw, toNameEqualsValueString } from '../../lib/properties';
 import { i18n } from '../../lib/i18n';
+import { sanitizeHtml } from '../../lib/utils';
 import { classMap } from 'lit/directives/class-map.js';
 import { KeyboardElement, KEYS } from '../../mixins/keyboard-element';
 import { empty } from '../../styles/empty';
@@ -354,14 +355,14 @@ export class GvProperties extends KeyboardElement(LitElement) {
       return html`<div class="${classMap({ 'add-form-error': true, 'add-form-error_expert': this.expert })}">
         <div></div>
         <div class="error-list">
-          ${this._formattedErrors.map(
-            ({ line, msg }) => html`
+          ${this._formattedErrors.map(({ line, msg }) => {
+            const lineLabel = sanitizeHtml(`${i18n('gv-properties.errors.line')} ${line}:&nbsp;`);
+            return html`
               <gv-input-message
-                >${withLine ? html`<strong .innerHTML="${i18n('gv-properties.errors.line')} ${line}:&nbsp;"></strong>` : ''}
-                <span .innerHTML="${msg}"></span
+                >${withLine ? html`<strong .innerHTML="${lineLabel}"></strong>` : ''} <span .innerHTML="${sanitizeHtml(msg)}"></span
               ></gv-input-message>
-            `,
-          )}
+            `;
+          })}
         </div>
       </div>`;
     }

@@ -16,6 +16,9 @@
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import { Page, querySelector } from '../../../testing/lib/test-utils';
 import './gv-properties';
+import { ERROR_TYPES } from '../../lib/properties';
+import { addTranslations, setLanguage } from '../../lib/i18n';
+import en from '../../../assets/i18n/en.json';
 import apimPropertyProvider from '../../../testing/resources/apim-property-providers.json';
 import apimDefinition from '../../../testing/resources/apim-definition.json';
 
@@ -24,6 +27,11 @@ describe('P R O P E R T I E S', () => {
   let component;
 
   beforeEach(() => {
+    // Loaded here because in the app it only happens through `loadDefaultTranslations()`'s
+    // runtime `fetch`, which never runs in this test environment; without it `i18n()` falls
+    // back to the literal string "unknown" and the interpolation below is never exercised.
+    addTranslations('en', en);
+    setLanguage('en');
     page = new Page();
     component = page.create('gv-properties', {
       properties: apimDefinition.properties,
@@ -55,5 +63,17 @@ describe('P R O P E R T I E S', () => {
     component._removeProperty(component.properties[2]);
 
     expect(component.properties.length).toEqual(2);
+  });
+
+  test('should sanitize a duplicated property key coming from untrusted input', async () => {
+    component.expert = true;
+    component._errors = [
+      { type: ERROR_TYPES.DUPLICATED_NAME, key: '<style>*{display:none}</style><img src="x" onerror="track()">', pos: { line: 1 } },
+    ];
+    await component.updateComplete;
+
+    const errorMessage = component.shadowRoot.querySelector('.error-list span');
+    expect(errorMessage.querySelector('style')).toBeNull();
+    expect(errorMessage.querySelector('img').hasAttribute('onerror')).toBe(false);
   });
 });

@@ -22,6 +22,7 @@ import { skeleton } from '../../styles/skeleton';
 import { link } from '../../styles/link';
 import { input } from '../../styles/input';
 import { dispatchCustomEvent } from '../../lib/events';
+import { sanitizeHtml } from '../../lib/utils';
 import { InputElement } from '../../mixins/input-element';
 import { i18n } from '../../lib/i18n';
 import '../gv-icon';
@@ -393,7 +394,7 @@ export class GvSelectNative extends InputElement(LitElement) {
       <div class="${classMap(classes)}">
         <div class="box-input">${this.renderLabel()} ${this.renderSelect()}</div>
       </div>
-      ${this.description != null ? html`<div class="description" .innerHTML="${this.description}"></div>` : ''}
+      ${this.description != null ? html`<div class="description" .innerHTML="${sanitizeHtml(this.description)}"></div>` : ''}
     `;
   }
 

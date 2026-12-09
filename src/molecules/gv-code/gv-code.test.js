@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import { Page, querySelector } from '../../../testing/lib/test-utils';
+import { testSanitizesRenderedContent } from '../../../testing/lib/sanitize-test-helpers';
 import './gv-code';
 import { shapeClipboard } from '../../styles/shapes';
 import { GvCode } from '.';
@@ -107,4 +108,16 @@ describe('<gv-code>', () => {
     expect(asciidocLang).toBeDefined();
     expect(asciidocLang.name).toEqual('asciidoc');
   });
+
+  async function setContent(description) {
+    const component = querySelector('gv-code');
+    component.description = description;
+    await component.updateComplete;
+  }
+
+  function contentElement() {
+    return querySelector('gv-code').shadowRoot.querySelector('.description');
+  }
+
+  testSanitizesRenderedContent({ setContent, contentElement });
 });

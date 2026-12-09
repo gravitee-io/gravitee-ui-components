@@ -25,6 +25,7 @@ import '../gv-icon';
 import '../../molecules/gv-table';
 import '../gv-select-native';
 import { dispatchCustomEvent } from '../../lib/events';
+import { sanitizeHtml } from '../../lib/utils';
 import { InputElement } from '../../mixins/input-element';
 import { withResizeObserver } from '../../mixins/with-resize-observer';
 import { createPopper } from '@popperjs/core';
@@ -462,7 +463,7 @@ export class GvSelect extends withResizeObserver(InputElement(LitElement)) {
               </ul>`
         }
       </div>
-      ${this.description != null ? html`<div class="description" .innerHTML="${this.description}"></div>` : ''}
+      ${this.description != null ? html`<div class="description" .innerHTML="${sanitizeHtml(this.description)}"></div>` : ''}
     `;
   }
 

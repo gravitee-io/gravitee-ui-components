@@ -19,6 +19,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { LitElement, html, css } from 'lit';
 import { skeleton } from '../../styles/skeleton';
 import { dispatchCustomEvent } from '../../lib/events';
+import { sanitizeHtml } from '../../lib/utils';
 
 /**
  * A wrapper of a <switch> component.
@@ -219,7 +220,7 @@ export class GvSwitch extends LitElement {
           this.label || this.description
             ? html`<div class="${classMap({ labels: true, skeleton: this.skeleton })}">
                 ${this.label ? html`<label class="switch-title">${this.label}</label>` : ''}
-                ${this.description ? html`<label class="switch-description" .innerHTML="${this.description}"></label>` : ''}
+                ${this.description ? html`<label class="switch-description" .innerHTML="${sanitizeHtml(this.description)}"></label>` : ''}
               </div>`
             : ''
         }

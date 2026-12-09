@@ -13,8 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import DOMPurify from 'dompurify';
+
 export function truncate(text, limit = 250, suffix = '...') {
   return text && text.length > limit ? `${text.substring(0, limit)}${suffix}` : text;
+}
+
+// `style` and `form` are not in DOMPurify's default forbidden tags, but both can let untrusted
+// content interfere with the component rendering it: a `style` can hide or move sibling
+// elements within the same shadow root, a `form` can mimic one. Embedding tags (`iframe`,
+// `object`, `embed`) are already in that default list, so they need no entry here.
+export function sanitizeHtml(html) {
+  return DOMPurify.sanitize(html, { FORBID_TAGS: ['style', 'form'] });
 }
 
 export function isSameRoutes(routes, futureRoutes) {
