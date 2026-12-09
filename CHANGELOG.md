@@ -1,3 +1,10 @@
+## [5.0.3](https://github.com/gravitee-io/gravitee-ui-components/compare/v5.0.2...v5.0.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **molecules:** sanitize text rendered as HTML in card, row, promote and confirm ([cf9ebe9](https://github.com/gravitee-io/gravitee-ui-components/commit/cf9ebe9ddc77f354f3c24f111968a349f09cd8c0))
+
 ## [5.0.2](https://github.com/gravitee-io/gravitee-ui-components/compare/v5.0.1...v5.0.2) (2026-10-09)
 
 
