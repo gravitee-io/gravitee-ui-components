@@ -19,6 +19,7 @@ import '../../atoms/gv-image';
 import { repeat } from 'lit/directives/repeat.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { dispatchCustomEvent } from '../../lib/events';
+import { sanitizeHtml } from '../../lib/utils';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
 
@@ -237,7 +238,7 @@ export class GvOption extends LitElement {
                     : ''
               }
               <div class="title">${option.title}</div>
-              <div class="description-content" .innerHTML="${option.description}"></div>
+              <div class="description-content" .innerHTML="${sanitizeHtml(option.description)}"></div>
             </div>`
       }
     </gv-button>`;

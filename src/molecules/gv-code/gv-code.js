@@ -24,7 +24,7 @@ import { languages } from '@codemirror/language-data';
 
 import { shapeClipboard } from '../../styles/shapes';
 import { dispatchCustomEvent } from '../../lib/events';
-import { uuid } from '../../lib/utils';
+import { uuid, sanitizeHtml } from '../../lib/utils';
 import { classMap } from 'lit/directives/class-map.js';
 import { GvInput } from '../../atoms/gv-input';
 import { skeleton } from '../../styles/skeleton';
@@ -100,7 +100,7 @@ export class GvCode extends GvInput {
           ${this.renderIcon()}
         </div>
       </div>
-      ${this.description != null ? html`<div class="description" .innerHTML="${this.description}"></div>` : ''}
+      ${this.description != null ? html`<div class="description" .innerHTML="${sanitizeHtml(this.description)}"></div>` : ''}
     `;
   }
 

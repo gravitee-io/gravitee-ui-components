@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import { Page, querySelector } from '../../../testing/lib/test-utils';
+import { testSanitizesRenderedContent } from '../../../testing/lib/sanitize-test-helpers';
 import './gv-select';
 
 describe('S E L E C T', () => {
@@ -61,5 +62,16 @@ describe('S E L E C T', () => {
         done();
       });
     });
+
+    async function setContent(description) {
+      component.description = description;
+      await component.updateComplete;
+    }
+
+    function contentElement() {
+      return component.shadowRoot.querySelector('.description');
+    }
+
+    testSanitizesRenderedContent({ setContent, contentElement });
   });
 });

@@ -21,6 +21,7 @@ import { i18n } from '../../lib/i18n';
 import { ItemResource } from '../../mixins/item-resource';
 import { withResizeObserver } from '../../mixins/with-resize-observer';
 import { getOwner, getTitle, getDescription, getVersion } from '../../lib/item';
+import { sanitizeHtml } from '../../lib/utils';
 
 /**
  * Row component
@@ -199,7 +200,7 @@ export class GvRow extends withResizeObserver(ItemResource(LitElement)) {
                     <h3 class="name">${getTitle(this._item)}</h3>
                     <div class="version">${getVersion(this._item)}</div>
                   </div>
-                  <div class="description" .innerHTML="${getDescription(this._item)}"></div>
+                  <div class="description" .innerHTML="${sanitizeHtml(getDescription(this._item))}"></div>
                 </div>
                 <div class="${classMap({ meta: true, skeleton: this._skeleton })}">
                   <div class="meta__owner">
